@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Janakpur Public School</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#171447;--violet:#6c3fc5;--pink:#c9488f;--gold:#ffd166;--text:#f4f1ff;--soft:#beb6e8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:16px/1.5 Mukta,sans-serif;color:var(--text);padding:24px 16px;
+background:radial-gradient(circle at 15% 20%,#6c3fc599,transparent 45%),radial-gradient(circle at 85% 70%,#c9488f77,transparent 45%),radial-gradient(circle at 70% 10%,#2a7fbf66,transparent 35%),var(--sky) fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 130px 90px,#fff,transparent),radial-gradient(1px 1px at 80px 160px,#ffd166,transparent);background-size:200px 200px}
+main{position:relative;max-width:460px;margin:auto}
+header{text-align:center;margin-bottom:20px}
+h1{font:700 2rem/1.15 "Baloo 2",sans-serif;margin:8px 0 0}
+h2{font:700 1.3rem "Baloo 2",sans-serif;margin:0 0 8px}
+header p{margin:4px 0;color:var(--soft)}
+.panel{background:#201b5ccc;border:1px solid #ffffff2b;border-radius:18px;padding:20px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+button{font:600 1rem Mukta,sans-serif;border-radius:10px;padding:11px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--text)}
+.tabs button{flex:1}
+.tabs button[aria-pressed=true],.main{background:var(--gold);color:var(--sky)}
+.main{width:100%;margin-top:16px}
+label{display:block;margin-top:10px;color:var(--soft)}
+input,select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid #ffffff40;background:#110e38;color:var(--text)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#msg{min-height:1.5em;margin:10px 0 0;color:var(--gold);text-align:center}
+.idcard{background:var(--text);color:var(--sky);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.idcard h2{background:var(--violet);color:#fff;text-align:center;margin:0;padding:10px}
+.idcard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:16px;margin:0}
+.idcard dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.board{margin-top:20px}
+.note{background:#fff3c4;color:var(--sky);border-radius:4px 18px 4px 4px;padding:12px 16px;margin:14px 0;transform:rotate(-1deg);overflow-wrap:anywhere}
+.note:nth-child(even){background:#dff1ff;transform:rotate(1deg)}
+.note img{max-width:100%;border-radius:8px}
+.note a{color:var(--violet);font-weight:600}
+iframe{width:100%;height:260px;border:0;border-radius:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 58 13v20c0 15-11 24-26 29C17 57 6 48 6 33V13z" fill="#6c3fc5" stroke="#ffd166" stroke-width="3"/><path d="M15 23q9-4 17 3 8-7 17-3v19q-9-3-17 3-8-6-17-3z" fill="#f4f1ff"/><path d="M32 26v19" stroke="#6c3fc5" stroke-width="2"/></svg>
+<h1>Janakpur Public School</h1>
+<p>छात्र पोर्टल</p>
+</header>
+
+<section class="panel" id="auth">
+<div class="tabs">
+<button type="button" id="tabReg" aria-pressed="true">रजिस्टर</button>
+<button type="button" id="tabLog" aria-pressed="false">लॉगिन</button>
+</div>
+
+<form id="reg">
+<div class="row">
+<label>First Name<input name="first" required></label>
+<label>Last Name<input name="last" required></label>
+</div>
+<label>Father’s Name<input name="father" required></label>
+<label>School ID Card Name / No.<input name="id" required></label>
+<label>Class<select name="cls" required><option value="">क्लास चुनें</option></select></label>
+<label>Password<input name="pass" type="password" minlength="6" required autocomplete="new-password"></label>
+<button class="main">रजिस्टर करें</button>
+</form>
+
+<form id="log" hidden>
+<label>School ID Card Name / No.<input name="id" required></label>
+<label>Password<input name="pass" type="password" required autocomplete="current-password"></label>
+<button class="main">लॉगिन करें</button>
+</form>
+<p id="msg" role="status"></p>
+</section>
+
+<section class="panel" id="home" hidden>
+<div class="idcard">
+<h2>Student ID Card</h2>
+<dl>
+<dt>नाम</dt><dd id="dName"></dd>
+<dt>पिता</dt><dd id="dFather"></dd>
+<dt>क्लास</dt><dd id="dCls"></dd>
+<dt>School ID</dt><dd id="dId"></dd>
+</dl>
+</div>
+<button type="button" class="main" id="out">लॉगआउट</button>
+</section>
+<section class="panel board">
+<h2>सूचना पट्ट</h2>
+<div id="posts"></div>
+<a style="color:var(--gold)" href="https://www.facebook.com/share/199DuEsQBS/" target="_blank" rel="noopener">Facebook पर सभी पोस्ट देखें</a>
+</section>
+<section class="panel board">
+<h2>हमारा स्थान: जनकपुर, नेपाल</h2>
+<iframe title="Janakpur, Nepal map" loading="lazy" src="https://maps.google.com/maps?q=Janakpur,Nepal&z=13&output=embed"></iframe>
+</section>
+</main>
+<script src="posts.js"></script>
+
+<script>
+// Demo only: data stays in this browser. Real accounts need a server.
+const $ = id => document.getElementById(id);
+const reg = $('reg'), log = $('log'), msg = $('msg');
+['Nursery','LKG','UKG',1,2,3,4,5,6,7,8,9,10,11,12].forEach(c => reg.cls.add(new Option(c, c)));
+
+const load = () => { try { return JSON.parse(localStorage.getItem('jps_users')) || {}; } catch { return {}; } };
+const hash = async text => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))]
+  .map(b => b.toString(16).padStart(2, '0')).join('');
+const key = v => 'id:' + v.trim().toLowerCase();
+
+function tab(isReg) {
+  reg.hidden = !isReg; log.hidden = isReg; msg.textContent = '';
+  $('tabReg').setAttribute('aria-pressed', isReg);
+  $('tabLog').setAttribute('aria-pressed', !isReg);
+}
+$('tabReg').onclick = () => tab(true);
+$('tabLog').onclick = () => tab(false);
+
+reg.onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(reg));
+  for (const k of ['first','last','father','id']) {
+    d[k] = d[k].trim();
+    if (!d[k]) return msg.textContent = 'सभी जानकारी भरें।';
+  }
+  const users = load();
+  if (users[key(d.id)]) return msg.textContent = 'यह School ID पहले से रजिस्टर है। लॉगिन करें।';
+  d.salt = crypto.randomUUID();
+  d.pass = await hash(d.salt + d.pass);
+  users[key(d.id)] = d;
+  try { localStorage.setItem('jps_users', JSON.stringify(users)); }
+  catch { return msg.textContent = 'ब्राउज़र में सेव नहीं हो सका।'; }
+  reg.reset(); tab(false);
+  log.elements.namedItem('id').value = d.id;
+  msg.textContent = 'रजिस्ट्रेशन हो गया। अब लॉगिन करें।';
+};
+
+log.onsubmit = async e => {
+  e.preventDefault();
+  const u = load()[key(log.elements.namedItem('id').value)];
+  if (!u || u.pass !== await hash(u.salt + log.pass.value))
+    return msg.textContent = 'School ID या Password गलत है।';
+  $('dName').textContent = u.first + ' ' + u.last;
+  $('dFather').textContent = u.father;
+  $('dCls').textContent = u.cls;
+  $('dId').textContent = u.id;
+  log.reset(); $('auth').hidden = true; $('home').hidden = false;
+};
+
+$('out').onclick = () => { $('home').hidden = true; $('auth').hidden = false; tab(false); };
+const posts = (window.POSTS || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+if (!posts.length) $('posts').textContent = 'अभी कोई सूचना नहीं है।';
+for (const p of posts) {
+  const card = document.createElement('article'); card.className = 'note';
+  const add = (tag, props) => card.appendChild(Object.assign(document.createElement(tag), props));
+  add('strong', { textContent: p.title });
+  add('div', { textContent: p.date });
+  if (p.text) add('p', { textContent: p.text });
+  if (p.image) add('img', { src: p.image, alt: p.title, loading: 'lazy' });
+  if (p.link) add('a', { href: p.link, textContent: 'पूरी पोस्ट देखें', target: '_blank', rel: 'noopener' });
+  $('posts').appendChild(card);
+}
+</script>
+</body>
+</html>
